@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+.menu-rm-widget {
+  font-family: Arial, sans-serif;
+  border: 1px solid #ccc;
+  padding: 16px;
+  background: #fff;
+}
+
+.widget-page {
+  padding: 8px;
+}
