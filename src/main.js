@@ -5,16 +5,52 @@ import print from "vue3-print-nb";
 import "./style.css";
 
 // ---------- DEVELOPMENT ----------
+// const devRoot = document.getElementById("app");
+// if (devRoot) {
+//   if (!window.SuratPernyataanRIWidgetConfig) {
+//     window.SuratPernyataanRIWidgetConfig = {
+//       noReg: "250101001",
+//       namaForm: "Surat Pernyataan Rawat Inap",
+//     };
+//   }
+
+//   createApp(App).use(router).use(print).mount("#app");
+// }
 const devRoot = document.getElementById("app");
 if (devRoot) {
   if (!window.SuratPernyataanRIWidgetConfig) {
     window.SuratPernyataanRIWidgetConfig = {
-      noReg: "250101001",
-      namaForm: "Surat Pernyataan Rawat Inap",
+      dataPasien: {
+        noReg: "250101001",
+        noRm: "",
+        kd_jns_rm: "",
+        nik: "",
+        nama: "",
+        ttl: "",
+        umur: "",
+        jenisKelamin: "",
+        alamat: "",
+        penanggung: "",
+        nid: "",
+        dokter: "",
+        noSEP: "",
+        noPeserta: ""
+      },
+      dataUser: {
+        nid: "",
+        nama: "",
+        nik: "",
+        superuser: "",
+        userLogin: ""
+      }
     };
   }
 
-  createApp(App).use(router).use(print).mount("#app");
+  const app = createApp(App);
+  app.use(router);
+  app.use(print);
+  app.provide("config", window.SuratPernyataanRIWidgetConfig);
+  app.mount("#app");
 }
 
 // ------------ RELEASE ------------

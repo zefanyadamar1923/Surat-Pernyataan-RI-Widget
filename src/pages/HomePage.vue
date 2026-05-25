@@ -1,7 +1,7 @@
 <template>
   <div class="root">
     <div class="header">
-      <div>Form {{ loadConfig?.namaForm }}</div>
+      <div>{{ loadConfig?.namaForm }}</div>
       <button class="btn-print" v-print="printObj">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -668,9 +668,8 @@ export default {
   async mounted() {
     if (!this.loadConfig?.data) {
       let noReg =
-        this.loadConfig?.noReg ||
-        this.loadConfig?.reg ||
-        window.SuratPernyataanRIWidgetConfig?.noReg;
+        this.loadConfig?.dataPasien?.noReg ||
+        window.SuratPernyataanRIWidgetConfig?.dataPasien?.noReg;
 
       if (!noReg) {
         const urlParams = new URLSearchParams(window.location.search);
@@ -699,6 +698,7 @@ export default {
             namaPasien: data.vc_nama_p || "",
             noKtp: data.vc_no_ktp || "",
             noRm: data.vc_no_rm || "",
+            kd_jns_rm: data.kd_jns_rm || "",
             noReg: data.vc_no_reg || "",
             alamat: data.vc_alamat || "",
             desa: data.vc_kelurahan || "",
@@ -763,7 +763,7 @@ export default {
   },
   computed: {
     loadConfig() {
-      return this.config || {};
+      return this.config || window.SuratPernyataanRIWidgetConfig || {};
     },
     formData() {
       const data = this.loadConfig?.data || this.apiData || {};
