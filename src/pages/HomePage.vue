@@ -118,7 +118,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         <section
-          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden"
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto"
         >
           <div
             class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
@@ -185,7 +185,7 @@
         </section>
 
         <section
-          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden"
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto"
         >
           <div
             class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
@@ -263,7 +263,7 @@
       </div>
 
       <section
-        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-6"
+        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
       >
         <div
           class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
@@ -355,7 +355,7 @@
       </section>
 
       <section
-        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-6"
+        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
       >
         <div
           class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
@@ -474,7 +474,7 @@
       </section>
 
       <section
-        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mt-6"
+        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
       >
         <div
           class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
