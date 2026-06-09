@@ -39,11 +39,12 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
+        // Modifikasi di sini untuk memastikan nama file CSS tepat sasaran
         assetFileNames: (assetInfo) => {
           if (assetInfo.name && assetInfo.name.endsWith(".css")) {
             return "surat-pernyataan-ri-widget.css";
           }
-          return assetInfo.name || "asset";
+          return "[name].[ext]";
         },
       },
     },
