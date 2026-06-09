@@ -1,7 +1,7 @@
 <template>
   <div class="root">
     <div class="header">
-      <div>{{ loadConfig?.namaForm }}</div>
+      <div>{{ loadConfig?.namaForm || "Surat Pernyataan Rawat Inap" }}</div>
       <button class="btn-print" v-print="printObj">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -17,7 +17,18 @@
         Print
       </button>
     </div>
-    <div class="container-konten bg-gray-50 overflow-y-auto">
+
+    <div
+      v-if="isLoading"
+      class="flex flex-col items-center justify-center p-12 flex-1"
+    >
+      <div
+        class="animate-spin rounded-full h-10 w-10 border-b-2 border-sky-600 mb-4"
+      ></div>
+      <p class="text-sm text-gray-500 font-medium">Memuat data pasien...</p>
+    </div>
+
+    <div v-else class="container-konten bg-gray-50 overflow-y-auto">
       <div
         class="relative flex flex-col sm:flex-row items-center sm:justify-start gap-4 sm:gap-6 pb-6 pt-6 px-4 sm:px-0"
       >
@@ -527,7 +538,7 @@
               <span
                 class="text-sm font-bold text-gray-800 uppercase mt-2 border-b border-gray-300 min-w-[150px] text-center pb-1"
               >
-                {{ formData.pemberiInformasi }}
+                {{ formData.pemberiInformasi || "...................." }}
               </span>
             </div>
 
@@ -562,8 +573,9 @@
       </section>
     </div>
   </div>
+
   <div style="display: none">
-    <PrintPage :data="formData" :logoPath="logo" />
+    <PrintPage id="singdiprint" :data="formData" :logoPath="logo" />
   </div>
 </template>
 
@@ -639,10 +651,12 @@ const financingOptions = [
 ];
 
 export default {
+  name: "HomePage",
   components: { PrintPage },
+  // Inject config yang berasal dari props App.vue
   inject: {
     config: {
-      default: null,
+      default: () => ({}),
     },
   },
   data() {
@@ -666,7 +680,9 @@ export default {
     };
   },
   async mounted() {
+    // Jalankan fetch jika data lengkap bawaan (berupa objek form jadi) tidak dikirim oleh parent
     if (!this.loadConfig?.data) {
+      // Pembacaan noReg disesuaikan dengan skema config window yang baru (.dataPasien langsung)
       let noReg =
         this.loadConfig?.dataPasien?.noReg ||
         window.SuratPernyataanRIWidgetConfig?.dataPasien?.noReg;
@@ -678,6 +694,8 @@ export default {
 
       if (noReg) {
         await this.fetchDataPasien(noReg);
+      } else {
+        console.warn("⚠️ [Widget] Parameter noReg tidak ditemukan.");
       }
     }
   },
@@ -751,7 +769,7 @@ export default {
           );
         } else {
           console.warn(
-            "⚠️ [Widget] Respons API tidak success atau data kosong.",
+            "⚠️ [Widget] Respons API tidak sukses atau data kosong.",
           );
         }
       } catch (error) {
@@ -766,6 +784,7 @@ export default {
       return this.config || window.SuratPernyataanRIWidgetConfig || {};
     },
     formData() {
+      // Jika parent mengirim data object lengkap langsung dimasukkan, jika tidak gunakan hasil hit API
       const data = this.loadConfig?.data || this.apiData || {};
 
       if (data.tandaTanganPernyataan && !data.tandaTangan) {
@@ -830,7 +849,7 @@ export default {
 .container-konten {
   flex: 1;
   min-height: 0;
-  border: 1px solid #000;
+  border: 1px solid #e2e8f0; /* Diperhalus agar matching dengan Tailwind */
   padding: 15px;
   box-sizing: border-box;
   overflow: auto;
@@ -846,5 +865,6 @@ export default {
   box-sizing: border-box;
   font-weight: bold;
   color: #fff;
+  cursor: pointer;
 }
 </style>
