@@ -828,9 +828,12 @@ export default {
   align-items: center;
 }
 .container-konten {
+  flex: 1;
+  min-height: 0;
   border: 1px solid #000;
   padding: 15px;
   box-sizing: border-box;
+  overflow: auto;
 }
 .btn-print {
   display: flex;
