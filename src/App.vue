@@ -1,7 +1,5 @@
 <template>
-  <div class="nama-widget">
     <router-view />
-  </div>
 </template>
 
 <script>
