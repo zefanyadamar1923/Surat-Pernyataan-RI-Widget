@@ -2,7 +2,7 @@
   <div class="root">
     <div class="header">
       <div>{{ loadConfig?.namaForm || "Surat Pernyataan Rawat Inap" }}</div>
-      <button class="btn-print" v-print="printObj">
+      <button class="btn_print" v-print="printObj">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           height="24px"
@@ -28,7 +28,7 @@
       <p class="text-sm text-gray-500 font-medium">Memuat data pasien...</p>
     </div>
 
-    <div v-else class="container-konten bg-gray-50 overflow-y-auto">
+    <div v-else class="container_konten bg-gray-50 overflow-y-auto">
       <div
         class="relative flex flex-col sm:flex-row items-center sm:justify-start gap-4 sm:gap-6 pb-6 pt-6 px-4 sm:px-0"
       >
@@ -49,77 +49,222 @@
       </div>
 
       <div class="form-wrapper">
-      <div
-        class="bg-white rounded-xl p-2 border border-sky-100 ring-1 ring-sky-50 mb-6"
-      >
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          <div class="w-full max-w-sm mx-auto flex items-center gap-4 p-4">
-            <div
-              class="p-3 text-sky-600 shrink-0 flex items-center justify-center"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.5"
+        <div
+          class="bg-white rounded-xl p-2 border border-sky-100 ring-1 ring-sky-50 mb-6"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div class="w-full max-w-sm mx-auto flex items-center gap-4 p-4">
+              <div
+                class="p-3 text-sky-600 shrink-0 flex items-center justify-center"
               >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-left">
+                <p
+                  class="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-0.5"
+                >
+                  No. Registrasi
+                </p>
+                <p class="text-xl font-bold text-gray-900 tracking-tight">
+                  {{ formData.noReg || "-" }}
+                </p>
+              </div>
             </div>
-            <div class="text-left">
-              <p
-                class="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-0.5"
-              >
-                No. Registrasi
-              </p>
-              <p class="text-xl font-bold text-gray-900 tracking-tight">
-                {{ formData.noReg || "-" }}
-              </p>
-            </div>
-          </div>
 
-          <div class="w-full max-w-sm mx-auto flex items-center gap-4 p-4">
-            <div
-              class="p-3 text-sky-600 shrink-0 flex items-center justify-center"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.5"
+            <div class="w-full max-w-sm mx-auto flex items-center gap-4 p-4">
+              <div
+                class="p-3 text-sky-600 shrink-0 flex items-center justify-center"
               >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-            </div>
-            <div class="text-left">
-              <p
-                class="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-0.5"
-              >
-                No. Rekam Medis
-              </p>
-              <p class="text-xl font-bold text-gray-900 tracking-tight">
-                {{ formData.noRm || "-" }}
-              </p>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+              </div>
+              <div class="text-left">
+                <p
+                  class="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-0.5"
+                >
+                  No. Rekam Medis
+                </p>
+                <p class="text-xl font-bold text-gray-900 tracking-tight">
+                  {{ formData.noRm || "-" }}
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <section
+            class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto"
+          >
+            <div
+              class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
+            >
+              <div
+                class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
+              >
+                1
+              </div>
+              <h2 class="text-lg font-bold text-gray-800">
+                Data Penanggung Jawab
+              </h2>
+            </div>
+            <div class="p-6 md:p-8 space-y-6">
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  :value="formData.penanggungJawab?.nama"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >No. Identitas (KTP/SIM)</label
+                >
+                <input
+                  type="text"
+                  :value="formData.penanggungJawab?.noKtp"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >Alamat Lengkap</label
+                >
+                <input
+                  type="text"
+                  :value="formData.penanggungJawab?.alamat"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >Hubungan dengan Pasien</label
+                >
+                <input
+                  type="text"
+                  :value="formData.penanggungJawab?.hubungan"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto"
+          >
+            <div
+              class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
+            >
+              <div
+                class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
+              >
+                2
+              </div>
+              <h2 class="text-lg font-bold text-gray-800">Data Pasien</h2>
+            </div>
+            <div class="p-6 md:p-8 space-y-6">
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >Nama Pasien</label
+                >
+                <input
+                  type="text"
+                  :value="formData.namaPasien"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >No. Identitas Pasien</label
+                >
+                <input
+                  type="text"
+                  :value="formData.noKtp"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >No. Rekam Medis</label
+                >
+                <input
+                  type="text"
+                  :value="formData.noRm"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >Alamat Pasien</label
+                >
+                <input
+                  type="text"
+                  :value="alamatLengkapPasien"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                  >Ruang Rawat Inap</label
+                >
+                <input
+                  type="text"
+                  :value="formData.ruangRawatInap"
+                  disabled
+                  class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+
         <section
-          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto"
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
         >
           <div
             class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
@@ -127,451 +272,308 @@
             <div
               class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
             >
-              1
+              3
+            </div>
+            <h2 class="text-lg font-bold text-gray-800">Poin Pernyataan</h2>
+          </div>
+
+          <div class="p-6 md:p-8">
+            <p class="text-sm text-gray-600 font-medium mb-4">
+              Dengan ini menyatakan bahwa:
+            </p>
+
+            <div class="space-y-3 pr-2">
+              <div
+                v-for="option in financingOptions"
+                :key="option.id"
+                class="group border border-gray-100 rounded-xl p-4 transition-colors"
+                :class="{
+                  'bg-sky-50 border-sky-200':
+                    formData.dataPernyataan?.pernyataan?.includes(option.id),
+                }"
+              >
+                <label class="flex items-start gap-3 w-full">
+                  <div class="mt-1 shrink-0">
+                    <input
+                      type="checkbox"
+                      :checked="
+                        formData.dataPernyataan?.pernyataan?.includes(option.id)
+                      "
+                      disabled
+                      class="h-5 w-5 rounded border-gray-300 text-sky-600 opacity-100"
+                    />
+                  </div>
+                  <div class="w-full">
+                    <span class="block text-sm font-bold text-gray-800 mb-1">{{
+                      option.label
+                    }}</span>
+                    <div
+                      v-if="option.id === 3"
+                      class="text-sm text-gray-700 leading-relaxed text-justify"
+                    >
+                      Memiliki kartu peserta BPJS JKN PBI atau Non PBI, golongan
+                      kelas
+                      <input
+                        type="text"
+                        :value="formData.dataPernyataan?.opsi3Golongan"
+                        disabled
+                        class="mx-1 border-b border-gray-400 px-1 w-24 text-center bg-transparent font-semibold text-blue-700"
+                      />
+                      . Akan menggunakan sesuai haknya yaitu di kelas
+                      <input
+                        type="text"
+                        :value="formData.dataPernyataan?.opsi3Kelas"
+                        disabled
+                        class="mx-1 border-b border-gray-400 px-1 w-24 text-center bg-transparent font-semibold text-blue-700"
+                      />
+                      dan bersedia mengumpulkan persyaratan dalam waktu 3 x 24
+                      jam hari kerja.
+                    </div>
+                    <div
+                      v-else-if="option.id === 11"
+                      class="text-sm text-gray-700 leading-relaxed"
+                    >
+                      Memiliki jaminan kesehatan lain
+                      <input
+                        type="text"
+                        :value="formData.dataPernyataan?.opsi11Golongan"
+                        disabled
+                        class="mx-1 border-b border-gray-400 px-1 w-40 text-center bg-transparent font-semibold text-blue-700"
+                        placeholder="( Sebutkan )"
+                      />.
+                    </div>
+                    <p
+                      v-else
+                      class="text-sm text-gray-600 leading-relaxed text-justify"
+                    >
+                      {{ option.desc }}
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
+        >
+          <div
+            class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
+          >
+            <div
+              class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
+            >
+              4
+            </div>
+            <h2 class="text-lg font-bold text-gray-800">Antrian Ruangan</h2>
+          </div>
+
+          <div class="p-6 md:p-8">
+            <div
+              v-if="
+                !formData.antrianRuangan || formData.antrianRuangan.length === 0
+              "
+              class="text-center py-8 text-gray-500 italic border border-gray-200 rounded-xl bg-gray-50/50"
+            >
+              ( Tidak Ada Data Antrian )
+            </div>
+            <div v-else>
+              <div
+                v-for="(row, idx) in formData.antrianRuangan"
+                :key="idx"
+                class="border border-gray-200 rounded-xl p-6 mb-4 last:mb-0"
+              >
+                <div class="flex justify-between items-center mb-6">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="h-6 w-6 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center font-bold text-xs"
+                    >
+                      {{ idx + 1 }}
+                    </div>
+                    <h3 class="text-base font-bold text-sky-800">
+                      Data Antrian
+                    </h3>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                      >Tanggal</label
+                    >
+                    <input
+                      type="text"
+                      :value="row.tanggal"
+                      disabled
+                      class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                      >Nama Pasien</label
+                    >
+                    <input
+                      type="text"
+                      :value="row.nama"
+                      disabled
+                      class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                      >Antri Ruang</label
+                    >
+                    <input
+                      type="text"
+                      :value="row.antriRuang"
+                      disabled
+                      class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                      >Nomor Antrian</label
+                    >
+                    <input
+                      type="text"
+                      :value="row.nomorAntrian"
+                      disabled
+                      class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50 font-bold text-blue-700"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                      >Perawat Penerima</label
+                    >
+                    <input
+                      type="text"
+                      :value="row.perawat"
+                      disabled
+                      class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="text-xs font-bold text-gray-600 uppercase tracking-wide"
+                      >Petugas</label
+                    >
+                    <input
+                      type="text"
+                      :value="row.petugas"
+                      disabled
+                      class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
+        >
+          <div
+            class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
+          >
+            <div
+              class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
+            >
+              5
             </div>
             <h2 class="text-lg font-bold text-gray-800">
-              Data Penanggung Jawab
+              Pernyataan & Tanda Tangan
             </h2>
           </div>
-          <div class="p-6 md:p-8 space-y-6">
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >Nama Lengkap</label
-              >
-              <input
-                type="text"
-                :value="formData.penanggungJawab?.nama"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
+
+          <div class="p-6 md:p-8">
+            <div class="flex justify-end mb-6">
+              <p class="text-sm text-gray-600">
+                Parakan,
+                <span class="font-bold text-gray-900">{{ currentDate }}</span>
+              </p>
             </div>
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >No. Identitas (KTP/SIM)</label
-              >
-              <input
-                type="text"
-                :value="formData.penanggungJawab?.noKtp"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >Alamat Lengkap</label
-              >
-              <input
-                type="text"
-                :value="formData.penanggungJawab?.alamat"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >Hubungan dengan Pasien</label
-              >
-              <input
-                type="text"
-                :value="formData.penanggungJawab?.hubungan"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div class="flex flex-col items-center gap-2">
+                <span class="text-sm font-bold text-gray-800">Saksi</span>
+                <div
+                  class="w-full h-32 md:h-40 border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center bg-gray-50/50 p-2"
+                >
+                  <img
+                    v-if="formData.tandaTangan?.saksi"
+                    :src="formData.tandaTangan.saksi"
+                    class="max-h-full max-w-full object-contain"
+                  />
+                  <span v-else class="text-gray-400 text-sm italic"
+                    >( Belum ada tanda tangan )</span
+                  >
+                </div>
+                <span
+                  class="text-sm font-bold text-gray-800 uppercase mt-2 border-b border-gray-300 min-w-[150px] text-center pb-1"
+                >
+                  {{ formData.namaSaksi || "...................." }}
+                </span>
+              </div>
+
+              <div class="flex flex-col items-center gap-2">
+                <span class="text-sm font-bold text-gray-800"
+                  >Pemberi Informasi</span
+                >
+                <div
+                  class="w-full h-32 md:h-40 border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center bg-gray-50/50 p-2"
+                >
+                  <img
+                    v-if="formData.tandaTangan?.pemberiInformasi"
+                    :src="formData.tandaTangan.pemberiInformasi"
+                    class="max-h-full max-w-full object-contain"
+                  />
+                  <span v-else class="text-gray-400 text-sm italic"
+                    >( Belum ada tanda tangan )</span
+                  >
+                </div>
+                <span
+                  class="text-sm font-bold text-gray-800 uppercase mt-2 border-b border-gray-300 min-w-[150px] text-center pb-1"
+                >
+                  {{ formData.pemberiInformasi || "...................." }}
+                </span>
+              </div>
+
+              <div class="flex flex-col items-center gap-2">
+                <span class="text-sm font-bold text-gray-800"
+                  >Yang Membuat Pernyataan</span
+                >
+                <div
+                  class="w-full h-32 md:h-40 border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center bg-gray-50/50 p-2"
+                >
+                  <img
+                    v-if="formData.tandaTangan?.pasien"
+                    :src="formData.tandaTangan.pasien"
+                    class="max-h-full max-w-full object-contain"
+                  />
+                  <span v-else class="text-gray-400 text-sm italic"
+                    >( Belum ada tanda tangan )</span
+                  >
+                </div>
+                <span
+                  class="text-sm font-bold text-gray-800 uppercase mt-2 border-b border-gray-300 min-w-[150px] text-center pb-1"
+                >
+                  {{
+                    formData.penanggungJawab?.nama ||
+                    formData.namaPasien ||
+                    "...................."
+                  }}
+                </span>
+              </div>
             </div>
           </div>
         </section>
-
-        <section
-          class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto"
-        >
-          <div
-            class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
-          >
-            <div
-              class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
-            >
-              2
-            </div>
-            <h2 class="text-lg font-bold text-gray-800">Data Pasien</h2>
-          </div>
-          <div class="p-6 md:p-8 space-y-6">
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >Nama Pasien</label
-              >
-              <input
-                type="text"
-                :value="formData.namaPasien"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >No. Identitas Pasien</label
-              >
-              <input
-                type="text"
-                :value="formData.noKtp"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >No. Rekam Medis</label
-              >
-              <input
-                type="text"
-                :value="formData.noRm"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >Alamat Pasien</label
-              >
-              <input
-                type="text"
-                :value="alamatLengkapPasien"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label
-                class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                >Ruang Rawat Inap</label
-              >
-              <input
-                type="text"
-                :value="formData.ruangRawatInap"
-                disabled
-                class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-              />
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section
-        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
-      >
-        <div
-          class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
-        >
-          <div
-            class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
-          >
-            3
-          </div>
-          <h2 class="text-lg font-bold text-gray-800">Poin Pernyataan</h2>
-        </div>
-
-        <div class="p-6 md:p-8">
-          <p class="text-sm text-gray-600 font-medium mb-4">
-            Dengan ini menyatakan bahwa:
-          </p>
-
-          <div class="space-y-3 pr-2">
-            <div
-              v-for="option in financingOptions"
-              :key="option.id"
-              class="group border border-gray-100 rounded-xl p-4 transition-colors"
-              :class="{
-                'bg-sky-50 border-sky-200':
-                  formData.dataPernyataan?.pernyataan?.includes(option.id),
-              }"
-            >
-              <label class="flex items-start gap-3 w-full">
-                <div class="mt-1 shrink-0">
-                  <input
-                    type="checkbox"
-                    :checked="
-                      formData.dataPernyataan?.pernyataan?.includes(option.id)
-                    "
-                    disabled
-                    class="h-5 w-5 rounded border-gray-300 text-sky-600 opacity-100"
-                  />
-                </div>
-                <div class="w-full">
-                  <span class="block text-sm font-bold text-gray-800 mb-1">{{
-                    option.label
-                  }}</span>
-                  <div
-                    v-if="option.id === 3"
-                    class="text-sm text-gray-700 leading-relaxed text-justify"
-                  >
-                    Memiliki kartu peserta BPJS JKN PBI atau Non PBI, golongan
-                    kelas
-                    <input
-                      type="text"
-                      :value="formData.dataPernyataan?.opsi3Golongan"
-                      disabled
-                      class="mx-1 border-b border-gray-400 px-1 w-24 text-center bg-transparent font-semibold text-blue-700"
-                    />
-                    . Akan menggunakan sesuai haknya yaitu di kelas
-                    <input
-                      type="text"
-                      :value="formData.dataPernyataan?.opsi3Kelas"
-                      disabled
-                      class="mx-1 border-b border-gray-400 px-1 w-24 text-center bg-transparent font-semibold text-blue-700"
-                    />
-                    dan bersedia mengumpulkan persyaratan dalam waktu 3 x 24 jam
-                    hari kerja.
-                  </div>
-                  <div
-                    v-else-if="option.id === 11"
-                    class="text-sm text-gray-700 leading-relaxed"
-                  >
-                    Memiliki jaminan kesehatan lain
-                    <input
-                      type="text"
-                      :value="formData.dataPernyataan?.opsi11Golongan"
-                      disabled
-                      class="mx-1 border-b border-gray-400 px-1 w-40 text-center bg-transparent font-semibold text-blue-700"
-                      placeholder="( Sebutkan )"
-                    />.
-                  </div>
-                  <p
-                    v-else
-                    class="text-sm text-gray-600 leading-relaxed text-justify"
-                  >
-                    {{ option.desc }}
-                  </p>
-                </div>
-              </label>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
-      >
-        <div
-          class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
-        >
-          <div
-            class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
-          >
-            4
-          </div>
-          <h2 class="text-lg font-bold text-gray-800">Antrian Ruangan</h2>
-        </div>
-
-        <div class="p-6 md:p-8">
-          <div
-            v-if="
-              !formData.antrianRuangan || formData.antrianRuangan.length === 0
-            "
-            class="text-center py-8 text-gray-500 italic border border-gray-200 rounded-xl bg-gray-50/50"
-          >
-            ( Tidak Ada Data Antrian )
-          </div>
-          <div v-else>
-            <div
-              v-for="(row, idx) in formData.antrianRuangan"
-              :key="idx"
-              class="border border-gray-200 rounded-xl p-6 mb-4 last:mb-0"
-            >
-              <div class="flex justify-between items-center mb-6">
-                <div class="flex items-center gap-3">
-                  <div
-                    class="h-6 w-6 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center font-bold text-xs"
-                  >
-                    {{ idx + 1 }}
-                  </div>
-                  <h3 class="text-base font-bold text-sky-800">Data Antrian</h3>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                    >Tanggal</label
-                  >
-                  <input
-                    type="text"
-                    :value="row.tanggal"
-                    disabled
-                    class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-                  />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                    >Nama Pasien</label
-                  >
-                  <input
-                    type="text"
-                    :value="row.nama"
-                    disabled
-                    class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-                  />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                    >Antri Ruang</label
-                  >
-                  <input
-                    type="text"
-                    :value="row.antriRuang"
-                    disabled
-                    class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-                  />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                    >Nomor Antrian</label
-                  >
-                  <input
-                    type="text"
-                    :value="row.nomorAntrian"
-                    disabled
-                    class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50 font-bold text-blue-700"
-                  />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                    >Perawat Penerima</label
-                  >
-                  <input
-                    type="text"
-                    :value="row.perawat"
-                    disabled
-                    class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-                  />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="text-xs font-bold text-gray-600 uppercase tracking-wide"
-                    >Petugas</label
-                  >
-                  <input
-                    type="text"
-                    :value="row.petugas"
-                    disabled
-                    class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-gray-50"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-y-auto mt-6"
-      >
-        <div
-          class="bg-sky-50/50 px-6 py-4 border-b border-gray-100 flex items-center gap-3"
-        >
-          <div
-            class="h-8 w-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm"
-          >
-            5
-          </div>
-          <h2 class="text-lg font-bold text-gray-800">
-            Pernyataan & Tanda Tangan
-          </h2>
-        </div>
-
-        <div class="p-6 md:p-8">
-          <div class="flex justify-end mb-6">
-            <p class="text-sm text-gray-600">
-              Parakan,
-              <span class="font-bold text-gray-900">{{ currentDate }}</span>
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="flex flex-col items-center gap-2">
-              <span class="text-sm font-bold text-gray-800">Saksi</span>
-              <div
-                class="w-full h-32 md:h-40 border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center bg-gray-50/50 p-2"
-              >
-                <img
-                  v-if="formData.tandaTangan?.saksi"
-                  :src="formData.tandaTangan.saksi"
-                  class="max-h-full max-w-full object-contain"
-                />
-                <span v-else class="text-gray-400 text-sm italic"
-                  >( Belum ada tanda tangan )</span
-                >
-              </div>
-              <span
-                class="text-sm font-bold text-gray-800 uppercase mt-2 border-b border-gray-300 min-w-[150px] text-center pb-1"
-              >
-                {{ formData.namaSaksi || "...................." }}
-              </span>
-            </div>
-
-            <div class="flex flex-col items-center gap-2">
-              <span class="text-sm font-bold text-gray-800"
-                >Pemberi Informasi</span
-              >
-              <div
-                class="w-full h-32 md:h-40 border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center bg-gray-50/50 p-2"
-              >
-                <img
-                  v-if="formData.tandaTangan?.pemberiInformasi"
-                  :src="formData.tandaTangan.pemberiInformasi"
-                  class="max-h-full max-w-full object-contain"
-                />
-                <span v-else class="text-gray-400 text-sm italic"
-                  >( Belum ada tanda tangan )</span
-                >
-              </div>
-              <span
-                class="text-sm font-bold text-gray-800 uppercase mt-2 border-b border-gray-300 min-w-[150px] text-center pb-1"
-              >
-                {{ formData.pemberiInformasi || "...................." }}
-              </span>
-            </div>
-
-            <div class="flex flex-col items-center gap-2">
-              <span class="text-sm font-bold text-gray-800"
-                >Yang Membuat Pernyataan</span
-              >
-              <div
-                class="w-full h-32 md:h-40 border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center bg-gray-50/50 p-2"
-              >
-                <img
-                  v-if="formData.tandaTangan?.pasien"
-                  :src="formData.tandaTangan.pasien"
-                  class="max-h-full max-w-full object-contain"
-                />
-                <span v-else class="text-gray-400 text-sm italic"
-                  >( Belum ada tanda tangan )</span
-                >
-              </div>
-              <span
-                class="text-sm font-bold text-gray-800 uppercase mt-2 border-b border-gray-300 min-w-[150px] text-center pb-1"
-              >
-                {{
-                  formData.penanggungJawab?.nama ||
-                  formData.namaPasien ||
-                  "...................."
-                }}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
       </div>
     </div>
   </div>
@@ -835,29 +837,32 @@ export default {
 .root {
   width: 100%;
   height: 100%;
+  max-height: 100vh; /* Agar tidak melebihi wadah parent, tapi tetap ada batas saat standalone */
   padding: 15px;
   box-sizing: border-box;
   background-color: #fff;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  overflow-y: auto;
 }
+
 .header {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.container-konten {
+
+.container_konten {
   flex: 1;
   min-height: 0;
   border: 1px solid #000;
   padding: 15px;
   box-sizing: border-box;
-  overflow-y: auto;
+  overflow: auto;
 }
-.btn-print {
+
+.btn_print {
   display: flex;
   gap: 15px;
   align-items: center;
@@ -868,6 +873,6 @@ export default {
   box-sizing: border-box;
   font-weight: bold;
   color: #fff;
-  cursor: pointer;
+  margin-left: auto;
 }
 </style>
