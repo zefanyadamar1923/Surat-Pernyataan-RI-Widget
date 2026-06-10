@@ -48,6 +48,7 @@
         </div>
       </div>
 
+      <div class="form-wrapper">
       <div
         class="bg-white rounded-xl p-2 border border-sky-100 ring-1 ring-sky-50 mb-6"
       >
@@ -571,6 +572,7 @@
           </div>
         </div>
       </section>
+      </div>
     </div>
   </div>
 
@@ -832,7 +834,7 @@ export default {
 <style>
 .root {
   width: 100%;
-  height: 100vh;
+  height: 100%;
   padding: 15px;
   box-sizing: border-box;
   background-color: #fff;
@@ -850,7 +852,7 @@ export default {
 .container-konten {
   flex: 1;
   min-height: 0;
-  border: 1px solid #e2e8f0; /* Diperhalus agar matching dengan Tailwind */
+  border: 1px solid #000;
   padding: 15px;
   box-sizing: border-box;
   overflow-y: auto;
