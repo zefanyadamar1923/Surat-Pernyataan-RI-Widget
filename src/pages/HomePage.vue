@@ -832,13 +832,14 @@ export default {
 <style>
 .root {
   width: 100%;
-  height: 100%;
+  height: 100vh;
   padding: 15px;
   box-sizing: border-box;
   background-color: #fff;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow-y: auto;
 }
 .header {
   width: 100%;
@@ -852,7 +853,7 @@ export default {
   border: 1px solid #e2e8f0; /* Diperhalus agar matching dengan Tailwind */
   padding: 15px;
   box-sizing: border-box;
-  overflow: auto;
+  overflow-y: auto;
 }
 .btn-print {
   display: flex;
